@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishLens | Cybersecurity Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>🛡 PhishLens</h2>
+        <p class="tagline">Cyber Security Platform</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#url-scanner">URL Scanner</a>
+            <a href="#email-analyzer">Email Analyzer</a>
+            <a href="#awareness">Awareness Lab</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay Alert. Stay Secure.</p>
+        </div>
+    </div>
+
+    <main class="main-content" id="dashboard">
+
+        <header>
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Welcome to PhishLens. Your digital safety starts here.</p>
+            </div>
+            <span class="status">● System Active</span>
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Scans</h3>
+                <h2>{{ stats.total }}</h2>
+                <p>Scans performed</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Low Risk</h3>
+                <h2>{{ stats.low }}</h2>
+                <p>Low-risk findings</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Medium Risk</h3>
+                <h2>{{ stats.medium }}</h2>
+                <p>Medium-risk findings</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>High Risk</h3>
+                <h2>{{ stats.high }}</h2>
+                <p>Potential threats detected</p>
+            </div>
+
+        </section>
+
+        <!-- Risk Distribution Chart -->
+        <section class="card chart-card">
+            <h2>Risk Distribution</h2>
+            <p>Overview of URL and email scan results.</p>
+
+            <div class="chart-container">
+                <canvas id="riskChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="welcome-card">
+            <h2>Protect Yourself from Phishing</h2>
+            <p>
+                Analyze suspicious URLs and email messages.
+                Understand potential threats before interacting with them.
+            </p>
+        </section>
+
+        <!-- Scanners -->
+        <section class="tools">
+
+            <!-- URL Scanner -->
+            <div class="tool-card" id="url-scanner">
+                <h2>🔗 URL Scanner</h2>
+                <p>Check a URL for suspicious characteristics.</p>
+
+                <form action="/scan" method="POST" id="url-form">
+                    <input
+                        type="text"
+                        name="url"
+                        id="url-input"
+                        placeholder="Enter URL to analyze"
+                        value="{{ scanned_url | default('', true) }}"
+                        required
+                    >
+                    <button type="submit">Analyze URL</button>
+                </form>
+
+                {% if result %}
+                <div class="result-box" id="url-result">
+                    <h3>Scan Results</h3>
+                    <p><strong>URL:</strong> {{ scanned_url }}</p>
+                    <p><strong>Risk:</strong> {{ result.risk }}</p>
+                    <p><strong>Risk Score:</strong> {{ result.score }}/100</p>
+
+                    <h4>Analysis:</h4>
+                    <ul>
+                        {% for reason in result.reasons %}
+                            <li>{{ reason }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Email Analyzer -->
+            <div class="tool-card" id="email-analyzer">
+                <h2>✉ Email Analyzer</h2>
+                <p>Check email content for common phishing indicators.</p>
+
+                <form action="/analyze-email" method="POST" id="email-form">
+                    <textarea
+                        name="email"
+                        id="email-input"
+                        placeholder="Paste email content here"
+                        required
+                    >{{ analyzed_email | default('', true) }}</textarea>
+
+                    <button type="submit">Analyze Email</button>
+                </form>
+
+                {% if email_result %}
+                <div class="result-box" id="email-result">
+                    <h3>Email Analysis Results</h3>
+                    <p><strong>Risk:</strong> {{ email_result.risk }}</p>
+                    <p><strong>Risk Score:</strong> {{ email_result.score }}/100</p>
+
+                    <h4>Detected Indicators:</h4>
+                    <ul>
+                        {% for reason in email_result.reasons %}
+                            <li>{{ reason }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+
+        </section>
+
+        <!-- Scan History -->
+        <section class="card">
+
+            <h2>Recent Scan History</h2>
+
+            {% if history %}
+
+            <!-- Clear History -->
+            <form
+                action="/clear-history"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to permanently delete all scan history? This action cannot be undone.');"
+            >
+                <button
+                    type="submit"
+                    style="background:#dc2626; margin-bottom:15px;"
+                >
+                    🗑 Clear All History
+                </button>
+            </form>
+
+            <div class="history-filters">
+
+                <input
+                    type="text"
+                    id="history-search"
+                    placeholder="Search scanned input..."
+                >
+
+                <select id="type-filter">
+                    <option value="all">All Types</option>
+                    <option value="url">URL</option>
+                    <option value="email">Email</option>
+                </select>
+
+                <select id="risk-filter">
+                    <option value="all">All Risks</option>
+                    <option value="low risk">Low Risk</option>
+                    <option value="medium risk">Medium Risk</option>
+                    <option value="high risk">High Risk</option>
+                </select>
+
+                <button type="button" onclick="clearHistoryFilters()">
+                    Clear Filters
+                </button>
+
+            </div>
+
+            <p id="history-count"></p>
+
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Scanned Input</th>
+                        <th>Risk</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in history %}
+                    <tr class="history-row">
+
+                        <td class="history-type">{{ item[1] }}</td>
+
+                        <td class="history-input">
+                            {% if item[1] == "Email" %}
+
+                                <div class="history-email-content">
+
+                                    <div class="history-email-preview">
+                                        {{ item[2] }}
+                                    </div>
+
+                                    <div class="history-email-full" hidden>
+                                        {{ item[2] }}
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        class="history-toggle"
+                                    >
+                                        View More
+                                    </button>
+
+                                </div>
+
+                            {% else %}
+
+                                <div class="history-url-content">
+                                    {{ item[2] }}
+                                </div>
+
+                            {% endif %}
+                        </td>
+
+                        <td class="history-risk">{{ item[3] }}</td>
+                        <td>{{ item[4] }}/100</td>
+                        <td>{{ item[5] }}</td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p id="no-history-results" style="display:none;">
+                No matching scan records found.
+            </p>
+
+            {% else %}
+
+                <p>No scans yet. Try the URL or Email Analyzer!</p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Awareness Lab -->
+        <section class="awareness" id="awareness">
+
+            <h2>🛡 Phishing Awareness Lab</h2>
+            <p>Learn how to identify common phishing techniques.</p>
+
+            <div class="awareness-grid">
+
+                <div class="awareness-card">
+                    <h3>🎣 Suspicious Links</h3>
+                    <p>Check the website address carefully. Fake websites may use misspelled domains or unusual URLs.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <h3>⚠ Urgent Messages</h3>
+                    <p>Messages demanding immediate action may be designed to pressure you into making mistakes.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <h3>🔐 Sensitive Information</h3>
+                    <p>Never share passwords, OTPs or banking details through unexpected email links.</p>
+                </div>
+
+                <div class="awareness-card">
+                    <h3>📧 Sender Verification</h3>
+                    <p>Check the sender's email address and verify unexpected requests through official channels.</p>
+                </div>
+
+            </div>
+
+            <!-- Awareness Quiz -->
+            <div class="quiz-card">
+                <h2>🧠 Phishing Awareness Quiz</h2>
+                <p>Test your ability to recognize suspicious messages.</p>
+
+                <div id="quiz-container">
+
+                    <h3 id="question">Your account will be suspended! Verify immediately.</h3>
+
+                    <div class="quiz-options">
+                        <button onclick="checkAnswer(false)">Legitimate Message</button>
+                        <button onclick="checkAnswer(true)">Potential Phishing</button>
+                    </div>
+
+                    <p id="feedback"></p>
+
+                    <button id="next-btn" onclick="nextQuestion()" style="display:none;">
+                        Next Question
+                    </button>
+
+                    <p id="quiz-score"></p>
+
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>PhishLens © 2026 | Cybersecurity Awareness Project</p>
+        </footer>
+
+    </main>
+
+    <!-- Chart Data -->
+    <script id="chart-data" type="application/json">
+        {{ chart_data | tojson }}
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

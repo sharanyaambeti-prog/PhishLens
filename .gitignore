@@ -1,0 +1,23 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+.venv-1/
+venv/
+env/
+
+# Local database and instance data
+phishlens.db
+*.db
+instance/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Test and tool caches
+.pytest_cache/
+.coverage
