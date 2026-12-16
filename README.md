@@ -1,33 +1,62 @@
 # PhishLens – Phishing Detection & Awareness Platform
 
-PhishLens is a beginner-friendly cybersecurity awareness platform designed to help users identify common phishing indicators in URLs and email messages.
+PhishLens is a web-based cybersecurity application designed to identify potential phishing URLs and suspicious email content using rule-based analysis. It also provides an interactive phishing awareness section to help users understand common online threats.
 
-It analyzes submitted content using rule-based detection techniques and provides a risk score with explanations of the indicators found.
+## Live Demo
+
+**Live Website:** https://phishlens-t3yk.onrender.com/
+
+**GitHub Repository:** https://github.com/sharanyaambeti-prog/PhishLens
+
+## Project Overview
+
+Phishing attacks use deceptive websites and emails to trick users into revealing sensitive information. PhishLens helps users recognize common phishing indicators by analyzing URLs and email content and presenting understandable risk assessments.
+
+The application is built using Python and Flask, with a responsive web interface and an SQLite database for storing scan history.
 
 ## Features
 
-- **URL Scanner:** Checks URLs for suspicious characteristics such as insecure HTTP connections, URL shorteners, IP-based hosts and suspicious keywords.
-- **Email Analyzer:** Examines email content for urgency, sensitive information requests, suspicious phrases and links.
-- **Risk Assessment:** Assigns a risk category and score from 0 to 100.
-- **Explainable Results:** Displays the indicators that contributed to the assessment.
-- **Scan History:** Stores previous scan results locally using SQLite.
-- **Dashboard:** Displays scan statistics and a risk distribution chart.
-- **History Filters:** Search and filter records by scan type and risk level.
-- **Clear History:** Allows users to delete stored scan records.
-- **Phishing Awareness Lab:** Provides educational content about common phishing techniques.
-- **Awareness Quiz:** Tests users' understanding of phishing awareness.
+- **URL Scanner:** Analyzes URLs for suspicious patterns, IP-based hosts, URL shorteners, HTTP usage and suspicious keywords.
+- **Email Analyzer:** Checks email content for urgency-related language, sensitive information references, suspicious phrases and links.
+- **Risk Assessment:** Generates a risk score from 0 to 100 and classifies results as Low, Medium or High Risk.
+- **Dashboard:** Displays scan statistics, risk distribution and recent scan activity.
+- **Scan History:** Stores previous scan results and provides filtering options.
+- **Phishing Awareness Lab:** Provides educational content about phishing techniques and online safety.
+- **Interactive Quiz:** Tests users' understanding of phishing awareness.
+
+## Application Screenshots
+
+### 1. Security Dashboard
+![PhishLens Dashboard](screenshots/01-dashboard.png)
+
+### 2. Scan History
+![Scan History](screenshots/02-scan-history.png)
+
+### 3. Email Analyzer
+![Email Analyzer](screenshots/03-email-analyzer.png)
+
+### 4. URL Risk Analysis
+![URL Risk Analysis](screenshots/04-url-risk-analysis.png)
+
+### 5. Low Risk URL Analysis
+![Low Risk URL](screenshots/05-url-low-risk.png)
+
+### 6. Phishing Awareness Lab
+![Phishing Awareness Lab](screenshots/06-awareness-lab.png)
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend logic |
+| Python | Backend programming |
 | Flask | Web application framework |
-| HTML | Page structure |
-| CSS | Styling and responsive layout |
-| JavaScript | Interactive features |
-| SQLite | Local scan history database |
-| Chart.js | Dashboard chart |
+| HTML5 | Webpage structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Interactive functionality |
+| SQLite | Database management |
+| Chart.js | Dashboard data visualization |
+| Git & GitHub | Version control and project hosting |
+| Render | Application deployment |
 
 ## Project Structure
 
@@ -35,11 +64,19 @@ It analyzes submitted content using rule-based detection techniques and provides
 PhishLens/
 │
 ├── static/
-│   ├── script.js
-│   └── style.css
+│   ├── style.css
+│   └── script.js
 │
 ├── templates/
 │   └── index.html
+│
+├── screenshots/
+│   ├── 01-dashboard.png
+│   ├── 02-scan-history.png
+│   ├── 03-email-analyzer.png
+│   ├── 04-url-risk-analysis.png
+│   ├── 05-url-low-risk.png
+│   └── 06-awareness-lab.png
 │
 ├── app.py
 ├── scanner.py
@@ -48,8 +85,8 @@ PhishLens/
 ├── test_scanner.py
 ├── test_email.py
 ├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## Installation and Setup
@@ -57,10 +94,10 @@ PhishLens/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sharanyaambeti-prog/PhishLens.git
 ```
 
-### 2. Open the project folder
+### 2. Navigate to the project directory
 
 ```bash
 cd PhishLens
@@ -74,10 +111,10 @@ python -m venv .venv
 
 ### 4. Activate the virtual environment
 
-For Windows PowerShell:
+Windows:
 
-```powershell
-.venv\Scripts\Activate
+```bash
+.venv\Scripts\activate
 ```
 
 ### 5. Install dependencies
@@ -92,23 +129,23 @@ pip install -r requirements.txt
 python app.py
 ```
 
-### 7. Open in your browser
-
-Visit:
+Open the following address in your browser:
 
 ```text
-http://127.0.0.1:5000
+http://127.0.0.1:5000/
 ```
 
-## Running Tests
+## Testing
 
-Run the URL scanner tests:
+PhishLens includes unit tests for URL scanning and email analysis.
+
+Run URL scanner tests:
 
 ```bash
 python -m unittest test_scanner.py -v
 ```
 
-Run the email analyzer tests:
+Run email analyzer tests:
 
 ```bash
 python -m unittest test_email.py -v
@@ -116,35 +153,34 @@ python -m unittest test_email.py -v
 
 ## How It Works
 
-1. The user submits a URL or email message.
-2. The application analyzes the submitted content using predefined detection rules.
-3. Suspicious indicators contribute to a risk score.
-4. PhishLens displays the risk category and detected indicators.
-5. Valid scan results are stored in the local SQLite database.
-6. Dashboard statistics and scan history are updated.
+1. The user enters a URL or email content.
+2. The application analyzes the submitted input using predefined detection rules.
+3. Suspicious indicators are identified.
+4. A risk score is calculated based on the detected indicators.
+5. The application displays the risk classification and reasons.
+6. Scan results are stored in the SQLite database for history and dashboard statistics.
 
 ## Limitations
 
-- PhishLens uses rule-based detection rather than machine learning or commercial threat intelligence.
-- A high-risk result does not prove that content is malicious.
-- A low-risk result does not guarantee that content is safe.
-- The application does not perform live website reputation checks.
-- Detection depends on the indicators covered by its existing rules.
-
-Always verify suspicious messages through official channels. Never share passwords or OTPs with untrusted sources.
+- PhishLens uses rule-based detection and does not use machine learning.
+- It does not perform live threat-intelligence or website reputation checks.
+- Risk scores are indicative and do not guarantee that a URL or email is safe or malicious.
+- SQLite data on the free hosting environment may be lost when the service restarts or is redeployed.
 
 ## Future Scope
 
-- Integration with trusted threat intelligence services.
-- Improved URL and email detection techniques.
-- Additional automated test coverage.
-- Enhanced security and privacy controls.
-- Deployment as a publicly accessible web application.
+- Integration with live threat-intelligence APIs.
+- Machine-learning-based phishing detection.
+- Domain reputation and blacklist checking.
+- Improved email header analysis.
+- Enhanced reporting and analytics.
 
-## Project Purpose
+## Author
 
-PhishLens was developed as a cybersecurity learning and portfolio project to explore phishing awareness, rule-based detection, web development and basic database integration.
+**Sharanya Ambeti**
+
+Computer Engineering Student
 
 ---
 
-**PhishLens – Stay Alert. Stay Secure.**
+*PhishLens is an educational cybersecurity project developed to promote phishing detection awareness and safer online practices.*
